@@ -117,7 +117,7 @@ function discoveryConnectorCounts(): array
 
 test('two new files produce two recorded rows with the right sha256, and only the HR2000 header carries a schema version', function (): void {
     $f = discoveryTenant('Discovery Two Files Tenant');
-    $hr = DISCOVERY_HEADER."\n1001,Ada,SBG,IT,Engineer,ada@example.test,2020-01-01,,A,\n";
+    $hr = DISCOVERY_HEADER."\n1001,Ada,ACME,IT,Engineer,ada@example.test,2020-01-01,,A,\n";
     $other = "employee_id,name\n1001,Ada\n";
     discoveryDrop($f['connection'], 'export-a.csv', $hr);
     discoveryDrop($f['connection'], 'notes.csv', $other);
@@ -208,7 +208,7 @@ test('connection B files are never recorded under connection A, and --all does n
 
 test('discovery changes no projection, identity or reconciliation table', function (): void {
     $f = discoveryTenant('Discovery Projection Tenant');
-    discoveryDrop($f['connection'], 'export.csv', DISCOVERY_HEADER."\n1001,Ada,SBG,IT,Engineer,ada@example.test,2020-01-01,,A,\n");
+    discoveryDrop($f['connection'], 'export.csv', DISCOVERY_HEADER."\n1001,Ada,ACME,IT,Engineer,ada@example.test,2020-01-01,,A,\n");
     $before = discoveryConnectorCounts();
 
     expect(discoveryCommand($f, ['--connection' => $f['connection']->id])['status'])->toBe(0)

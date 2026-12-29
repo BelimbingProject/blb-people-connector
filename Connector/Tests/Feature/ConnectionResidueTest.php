@@ -182,7 +182,7 @@ function residueRetiredFixture(string $name): array
         FileExchangeRecord::DIRECTION_IMPORT,
         'workforce.import',
         $actor,
-        schemaVersion: 'hr2000-sbg-1',
+        schemaVersion: 'hr2000-example-1',
         evidenceReference: 'evidence-residue',
     );
 

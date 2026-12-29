@@ -55,7 +55,7 @@ test('the HR2000 adapter exposes only its evidenced file import read port', func
     }
 });
 
-test('incomplete SBG discovery fails activation without exposing profile values', function (): void {
+test('incomplete discovery fails activation without exposing profile values', function (): void {
     $adapter = new Hr2000Adapter(Hr2000DeploymentProfile::undiscovered());
 
     expect(fn () => $adapter->assertActivatable())

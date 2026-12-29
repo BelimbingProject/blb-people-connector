@@ -30,7 +30,7 @@ final readonly class Hr2000Adapter implements ProviderAdapter, ResolvesProviderP
     {
         return new ProviderDescriptor(
             id: self::ID,
-            name: 'HR2000 (SBG)',
+            name: 'HR2000',
             adapterVersion: '0.1.0',
             contractVersion: '1.0.0',
         );

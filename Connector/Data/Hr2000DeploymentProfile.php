@@ -82,7 +82,7 @@ final readonly class Hr2000DeploymentProfile
             $blockers[] = 'company_axis_ambiguous';
         }
 
-        // No SBG transport or field contract has been supplied. A future
+        // No deployment transport or field contract has been supplied. A future
         // provider-specific port removes this blocker only with that evidence.
         if ($this->transport !== Hr2000Transport::Unverified) {
             $blockers[] = 'transport_implementation_unavailable';

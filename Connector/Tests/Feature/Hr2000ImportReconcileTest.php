@@ -165,7 +165,7 @@ test('changing one Department cell yields one would_update naming organization_r
     hr2000ReconcileProject($tenant, hr2000ReconcileParse(hr2000ReconcileLines()));
 
     $lines = hr2000ReconcileLines();
-    $lines[1] = 'E1001,Sample Employee One,SBG01,D-FIN,P-CLERK,sample.one@example.test,03/01/2022,,A,E1003';
+    $lines[1] = 'E1001,Sample Employee One,ACME01,D-FIN,P-CLERK,sample.one@example.test,03/01/2022,,A,E1003';
     $reconciliation = hr2000ReconcileRun($tenant, hr2000ReconcileParse($lines));
 
     expect($reconciliation->counts())->toBe(['would_create' => 0, 'would_update' => 1, 'would_deactivate' => 0, 'would_reactivate' => 0, 'unchanged' => 3, 'missing_from_file' => 0])
@@ -178,7 +178,7 @@ test('Status R for an active projection is would_deactivate, the same row once t
     hr2000ReconcileProject($tenant, hr2000ReconcileParse(hr2000ReconcileLines()));
 
     $lines = hr2000ReconcileLines();
-    $lines[3] = 'E1003,"Sample, Employee Three",SBG01,D-MGT,P-MGR,sample.three@example.test,01/02/2015,31/08/2026,R,';
+    $lines[3] = 'E1003,"Sample, Employee Three",ACME01,D-MGT,P-MGR,sample.three@example.test,01/02/2015,31/08/2026,R,';
     $resigned = hr2000ReconcileParse($lines, '2026-09-07T02:00:00Z');
     expect(hr2000ReconcileEmpNos(hr2000ReconcileRun($tenant, $resigned)))->toMatchArray(['would_deactivate' => ['E1003'], 'unchanged' => ['E1001', 'E1002', 'E1004']]);
 
@@ -212,7 +212,7 @@ test('projections of a sibling connection in the same tenant and of another tena
     $store = app(ProviderConnectionStore::class);
     $sibling = $store->activate((int) $store->configure(ProviderScope::tenant(), Hr2000Adapter::ID)->id);
     $at = new DateTimeImmutable('2026-09-07T01:00:00Z');
-    $company = new ExternalReference(Hr2000Adapter::ID, WorkforceResourceType::Company, 'SBG01');
+    $company = new ExternalReference(Hr2000Adapter::ID, WorkforceResourceType::Company, 'ACME01');
     $projections = app(WorkforceProjectionStore::class);
     foreach (['E1004' => 'D-OTHER', 'E7777' => 'D-OPS'] as $empNo => $department) {
         $projections->upsert((int) $sibling->id, new WorkforceEmployee(
@@ -244,7 +244,7 @@ test('rows with defects are excluded from classification and still reported, and
     hr2000ReconcileProject($tenant, hr2000ReconcileParse(hr2000ReconcileLines()));
 
     $lines = hr2000ReconcileLines();
-    $lines[1] = 'E1001,Sample Employee One,SBG01,D-FIN,P-CLERK,not-an-email,03/01/2022,,A,E1003';
+    $lines[1] = 'E1001,Sample Employee One,ACME01,D-FIN,P-CLERK,not-an-email,03/01/2022,,A,E1003';
     $file = hr2000ReconcileFile($lines);
 
     $run = app(Hr2000EmployeeCsvParser::class)->parse($file, new DateTimeImmutable('2026-09-07T01:00:00Z'));
@@ -263,9 +263,9 @@ test('the command reconciles inside the tenant as a named operator, prints count
     $tenant = hr2000ReconcileTenant('HR2000 reconcile command');
     hr2000ReconcileProject($tenant, hr2000ReconcileParse(hr2000ReconcileLines()));
     $lines = hr2000ReconcileLines();
-    $lines[1] = 'E1001,Sample Employee One,SBG01,D-FIN,P-CLERK,sample.one@example.test,03/01/2022,,A,E1003';
+    $lines[1] = 'E1001,Sample Employee One,ACME01,D-FIN,P-CLERK,sample.one@example.test,03/01/2022,,A,E1003';
     unset($lines[3]);
-    $lines[] = 'E1005,Sample Employee Five,SBG01,D-OPS,P-CLERK,sample.five@example.test,01/09/2026,,A,';
+    $lines[] = 'E1005,Sample Employee Five,ACME01,D-OPS,P-CLERK,sample.five@example.test,01/09/2026,,A,';
     $file = hr2000ReconcileFile(array_values($lines));
     $connectionId = (int) $tenant['connection']->id;
     $operatorId = (int) $tenant['operator']->id;

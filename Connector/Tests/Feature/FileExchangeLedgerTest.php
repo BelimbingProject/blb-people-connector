@@ -83,7 +83,7 @@ test('recording a file writes one row whose sha256 is computed from the bytes on
         FileExchangeRecord::DIRECTION_IMPORT,
         'workforce.import',
         $f['actor'],
-        schemaVersion: 'hr2000-sbg-1',
+        schemaVersion: 'hr2000-example-1',
         evidenceReference: 'evidence-2026-09-07',
     );
 
@@ -96,7 +96,7 @@ test('recording a file writes one row whose sha256 is computed from the bytes on
         ->and($record->direction)->toBe('import')
         ->and($record->operation)->toBe('workforce.import')
         ->and($record->file_name)->toBe('payroll-2026-09.csv')
-        ->and($record->schema_version)->toBe('hr2000-sbg-1')
+        ->and($record->schema_version)->toBe('hr2000-example-1')
         ->and($record->evidence_reference)->toBe('evidence-2026-09-07')
         ->and($record->actor_user_id)->toBe(7001)
         ->and($record->status)->toBe('recorded')

@@ -96,7 +96,7 @@ function fxOpFile(string $name, string $bytes): ProviderFile
     return new ProviderFile($name, hash('sha256', $bytes), $path);
 }
 
-function fxOpRecord(array $f, string $name, string $bytes, ?string $schema = 'hr2000-sbg-1'): FileExchangeRecord
+function fxOpRecord(array $f, string $name, string $bytes, ?string $schema = 'hr2000-example-1'): FileExchangeRecord
 {
     app(TenantContext::class)->set($f['tenantId']);
     $connection = app(ProviderConnectionStore::class)->find($f['connectionId']);

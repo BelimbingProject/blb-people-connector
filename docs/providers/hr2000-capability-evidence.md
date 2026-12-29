@@ -1,7 +1,7 @@
 # HR2000 capability evidence register
 
 **Status:** employee-directory file inspection verified; remaining discovery incomplete — 2026-09-08.
-**Scope:** the SBG deployment profile, adapter ID hr2000.sbg.
+**Scope:** the deployment profile, adapter ID hr2000.sbg.
 **Governing plan:** [People 0001](https://github.com/BelimbingApp/blb-people/blob/main/docs/plans/0001-people-architecture-and-provider-boundaries.md).
 **Delivery issue:** [connector #133](https://github.com/BelimbingApp/blb-people-connector/issues/133).
 
@@ -37,7 +37,7 @@ packages must identify the installed product/version and licensed operation,
 not just a similarly named product. A supplied document does not by itself
 implement or enable a port.
 
-| Capability | Current state | Evidence needed to verify the SBG operation | Risk if assumed |
+| Capability | Current state | Evidence needed to verify the deployment's operation | Risk if assumed |
 |---|---|---|---|
 | company_directory | Unsupported — vendor unverified | Vendor-supported company schema/API or file sample; stable keys and customer-confirmed platform-company mapping; sandbox company-isolation proof | Ambiguous company attribution or cross-company exposure |
 | employee_directory | Verified — candidate-1 CSV dry-run inspection only ([fixture](../../Connector/Tests/Fixtures/hr2000-employee-sample.csv), [parser proof](../../Connector/Tests/Feature/Hr2000ImportDryRunTest.php), #161/#277) | Projection application remains disabled pending approved mapping, atomic import and tenant/company denial proof | Excessive personnel replication or incorrect deactivation |
@@ -62,7 +62,7 @@ discovery, not an assertion that named people accepted assignments.
 |---|---|---|---|
 | Product edition/version | Profile has product and version fields | Installed edition/version and customer/vendor confirmation | Deployment owner + vendor |
 | licensed modules | Profile accepts evidenced module names; undiscovered list is empty | Purchased modules and permitted read/write operations | Deployment owner + vendor |
-| hosting | Profile represents hosting mode | SBG topology, operator and administrative separation | Deployment owner |
+| hosting | Profile represents hosting mode | Deployment topology, operator and administrative separation | Deployment owner |
 | API or file formats | Candidate-1 employee CSV inspection is implemented and fixture-proved | Approval and implementation for projection application, exports, remote HTTP or direct database | Vendor + integration owner |
 | identifiers | Stable-key mapping evidence is required | Resource keys, company cardinality, transfer/rehire/deactivation semantics | Vendor + data owner |
 | authentication | No implemented HR2000 port | Authentication method, credential scopes, delegated actor model and rotation | Vendor + security owner |

@@ -1,7 +1,7 @@
 # HR2000 file-exchange protocol
 
 **Status:** candidate-1 CSV inspection enabled; projection import/export disabled — 2026-09-08.
-**Scope:** the SBG deployment profile, adapter ID `hr2000.sbg`.  
+**Scope:** the deployment profile, adapter ID `hr2000.sbg`.  
 **Governing evidence:** [HR2000 capability evidence register](hr2000-capability-evidence.md).  
 **Governing plan:** [People 0001](https://github.com/BelimbingApp/blb-people/blob/main/docs/plans/0001-people-architecture-and-provider-boundaries.md).  
 **Delivery issue:** [connector #150](https://github.com/BelimbingApp/blb-people-connector/issues/150).
