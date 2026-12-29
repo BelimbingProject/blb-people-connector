@@ -1,6 +1,6 @@
 # HR2000 discovery and activation boundary
 
-The HR2000 adapter ID is `hr2000.sbg`. It is an SBG deployment profile, not a
+The HR2000 adapter ID is `hr2000.sbg`. It is a single-deployment profile, not a
 claim that every HR2000 installation exposes the same integration surface.
 
 ## What public evidence establishes
@@ -16,7 +16,7 @@ product facts only:
 - <https://www.hr2000.com.my/downloads/sla.html>
 
 They do not prove which product, version, modules, company model, identifiers,
-fields, or transport SBG owns. They also do not grant data-processing or write
+fields, or transport the deployment owns. They also do not grant data-processing or write
 authority.
 
 ## Evidence required before activation
@@ -29,12 +29,12 @@ data-processing approval. Credentials belong in the existing connector secret
 store and never in `Hr2000DeploymentProfile`.
 
 One workforce company may map to at most one platform company. A provider axis
-coarser than SBG's platform-company boundary is ambiguous and fails closed;
+coarser than the deployment's platform-company boundary is ambiguous and fails closed;
 discovery must identify a finer supported provider axis instead.
 
 ## Current executable surface
 
-No SBG-specific API, file schema, webhook, SFTP channel, or database contract
+No deployment-specific API, file schema, webhook, SFTP channel, or database contract
 has been supplied. The adapter therefore declares zero capabilities, resolves
 zero ports, performs no health call, and refuses activation even if generic
 profile fields are populated. Screen scraping and undocumented interfaces are

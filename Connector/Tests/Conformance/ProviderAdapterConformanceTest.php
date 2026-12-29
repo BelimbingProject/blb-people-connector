@@ -285,7 +285,7 @@ function providerAdapterConformanceRegistrations(): array
                 'positions' => 'supported',
             ],
         ]],
-        'HR2000 SBG undiscovered profile' => [[
+        'HR2000 undiscovered profile' => [[
             'id' => Hr2000Adapter::ID,
             'factory' => fn (): ProviderAdapter => new Hr2000Adapter(Hr2000DeploymentProfile::undiscovered()),
             'cases' => [

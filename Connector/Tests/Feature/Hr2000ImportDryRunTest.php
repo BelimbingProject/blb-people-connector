@@ -48,7 +48,7 @@ function hr2000DryRunFileOfSize(int $bytes): ProviderFile
     $handle = fopen($path, 'wb');
     fwrite($handle, implode(',', Hr2000EmployeeCsvParser::COLUMNS)."\r\n");
     for ($i = 0; ftell($handle) < $bytes; $i++) {
-        fwrite($handle, sprintf('E%06d,Sample Employee,SBG01,D-OPS,P-CLERK,,03/01/2022,,A,', $i)."\r\n");
+        fwrite($handle, sprintf('E%06d,Sample Employee,ACME01,D-OPS,P-CLERK,,03/01/2022,,A,', $i)."\r\n");
     }
     fclose($handle);
 
@@ -97,7 +97,7 @@ test('the anonymised sample parses into typed employees whose provenance is boun
     expect($one->employee->reference->providerId)->toBe(Hr2000Adapter::ID)
         ->and($one->employee->reference->resourceType)->toBe(WorkforceResourceType::Employee)
         ->and($one->employee->reference->externalId)->toBe('E1001')
-        ->and($one->employee->companyReference->externalId)->toBe('SBG01')
+        ->and($one->employee->companyReference->externalId)->toBe('ACME01')
         ->and($one->employee->displayName)->toBe('Sample Employee One')
         ->and($one->employee->email)->toBe('sample.one@example.test')
         ->and($one->employee->active)->toBeTrue()
@@ -134,16 +134,16 @@ test('a defective row is rejected with its reason code and column, and the other
         ->and($run->inspection()->errors)->toBe([$code])
         ->and(array_map(static fn (Hr2000ImportRecord $r): int => $r->row, $run->records))->toBe(array_values(array_diff([2, 3, 4, 5], [$row])));
 })->with([
-    'column_count_mismatch' => [1, 'E1001,Sample Employee One,SBG01', 2, 'column_count_mismatch', null],
-    'employee_number_missing' => [1, ',Sample Employee One,SBG01,D-OPS,P-CLERK,,03/01/2022,,A,E1003', 2, 'employee_number_missing', 'EmpNo'],
-    'name_missing' => [1, 'E1001,,SBG01,D-OPS,P-CLERK,,03/01/2022,,A,E1003', 2, 'name_missing', 'Name'],
+    'column_count_mismatch' => [1, 'E1001,Sample Employee One,ACME01', 2, 'column_count_mismatch', null],
+    'employee_number_missing' => [1, ',Sample Employee One,ACME01,D-OPS,P-CLERK,,03/01/2022,,A,E1003', 2, 'employee_number_missing', 'EmpNo'],
+    'name_missing' => [1, 'E1001,,ACME01,D-OPS,P-CLERK,,03/01/2022,,A,E1003', 2, 'name_missing', 'Name'],
     'company_code_missing' => [1, 'E1001,Sample Employee One,,D-OPS,P-CLERK,,03/01/2022,,A,E1003', 2, 'company_code_missing', 'CompanyCode'],
-    'employee_number_duplicate' => [4, 'E1001,Sample Employee Four,SBG02,,,,29/02/2024,,A,', 5, 'employee_number_duplicate', 'EmpNo'],
-    'email_invalid' => [1, 'E1001,Sample Employee One,SBG01,D-OPS,P-CLERK,not-an-email,03/01/2022,,A,E1003', 2, 'email_invalid', 'Email'],
-    'date_invalid (JoinDate does not round-trip)' => [1, 'E1001,Sample Employee One,SBG01,D-OPS,P-CLERK,,31/02/2022,,A,E1003', 2, 'date_invalid', 'JoinDate'],
-    'date_invalid (ResignDate)' => [2, 'E1002,Sample Employee Two,SBG01,D-OPS,P-TECH,,15/06/2020,2024-04-30,R,E1003', 3, 'date_invalid', 'ResignDate'],
-    'status_unknown' => [1, 'E1001,Sample Employee One,SBG01,D-OPS,P-CLERK,,03/01/2022,,X,E1003', 2, 'status_unknown', 'Status'],
-    'manager_self_reference' => [1, 'E1001,Sample Employee One,SBG01,D-OPS,P-CLERK,,03/01/2022,,A,E1001', 2, 'manager_self_reference', 'ReportTo'],
+    'employee_number_duplicate' => [4, 'E1001,Sample Employee Four,ACME02,,,,29/02/2024,,A,', 5, 'employee_number_duplicate', 'EmpNo'],
+    'email_invalid' => [1, 'E1001,Sample Employee One,ACME01,D-OPS,P-CLERK,not-an-email,03/01/2022,,A,E1003', 2, 'email_invalid', 'Email'],
+    'date_invalid (JoinDate does not round-trip)' => [1, 'E1001,Sample Employee One,ACME01,D-OPS,P-CLERK,,31/02/2022,,A,E1003', 2, 'date_invalid', 'JoinDate'],
+    'date_invalid (ResignDate)' => [2, 'E1002,Sample Employee Two,ACME01,D-OPS,P-TECH,,15/06/2020,2024-04-30,R,E1003', 3, 'date_invalid', 'ResignDate'],
+    'status_unknown' => [1, 'E1001,Sample Employee One,ACME01,D-OPS,P-CLERK,,03/01/2022,,X,E1003', 2, 'status_unknown', 'Status'],
+    'manager_self_reference' => [1, 'E1001,Sample Employee One,ACME01,D-OPS,P-CLERK,,03/01/2022,,A,E1001', 2, 'manager_self_reference', 'ReportTo'],
 ]);
 
 test('a file-level defect refuses the whole file: no record is typed and no row is guessed', function (callable $file, string $code): void {
@@ -177,7 +177,7 @@ test('the dry-run command runs inside one tenant, prints counts and reason codes
     expect(Artisan::output())->toContain('Nothing was written', 'Rows read: 4', 'Typed records: 4', 'Rejected rows: 0', 'Defects: 0');
 
     $lines = hr2000DryRunLines();
-    $lines[1] = 'E1001,Sample Employee One,SBG01,D-OPS,P-CLERK,secret.address@example.test,31/02/2022,,A,E1003';
+    $lines[1] = 'E1001,Sample Employee One,ACME01,D-OPS,P-CLERK,secret.address@example.test,31/02/2022,,A,E1003';
     $defective = hr2000DryRunFile(implode("\r\n", $lines)."\r\n");
 
     expect(Artisan::call('connector:hr2000:import:dry-run', ['path' => $defective->path, '--tenant' => $tenantId]))->toBe(1);
